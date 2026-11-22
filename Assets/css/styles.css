@@ -58,6 +58,13 @@
     font-family: var(--font-sans); /* Inter everywhere, OS-native fallbacks while loading */
 }
 
+/* Width/height attributes are layout hints, not a licence to stretch:
+   let images keep their own aspect ratio unless a class says otherwise. */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 html { scroll-behavior: smooth; scroll-padding-top: 90px; /* anchor targets ne idu ispod fixed nav-a */ }
 
 body {
