@@ -9,7 +9,7 @@ the full configuration is public, the test suite is deterministic, and evaluatio
 with the exact commands that produced them.
 
 > **Status:** Implemented, integrated into the veltron-backend, and verified live.
-> 48/48 deterministic tests pass; 8/8 live behavioral cases passed (2026-10-11,
+> 70/70 deterministic tests pass; 8/8 live behavioral cases passed (2026-10-11,
 > `google/gemini-2.5-flash`, config v1.1.0 — snapshot). Production requires
 > `OPENROUTER_API_KEY` to be set in the Render service (see [Deployment](#deployment)).
 
@@ -63,6 +63,7 @@ tests/
   api.test.js               API behavior tests (validation, errors, security headers, rate limiting)
   security.test.js          Prompt-injection and secret-leakage tests
   ui.test.js                Static checks on the client (no secrets, correct states, a11y)
+  journal.test.js           Static checks on journal escaping and HTML sanitization
   evaluate-live.js          Live behavioral evaluation (requires OPENROUTER_API_KEY)
 docs/
   ARCHITECTURE.md           System design and data flow
@@ -106,7 +107,7 @@ is visible, and the API returns a clear `NOT_CONFIGURED` error instead of simula
 ## Testing
 
 ```bash
-npm test             # 48 deterministic tests (no API key required)
+npm test             # 70 deterministic tests (no API key required)
 npm run test:live     # behavioral evaluation against the live model (requires API key)
 ```
 

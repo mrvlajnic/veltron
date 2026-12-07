@@ -15,9 +15,12 @@ const RATE_LIMIT_MAX_REQUESTS = Number(process.env.AI_LAB_RATE_LIMIT) || 10;
 const ALLOWED_ORIGINS = [
   'https://veltroncars.com',
   'https://www.veltroncars.com',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
   'http://localhost:5000',
   'http://127.0.0.1:5000',
   'http://localhost:5173',
+  'http://127.0.0.1:5173',
 ];
 
 // Live site browsing (tool calling). The model may ask the server to fetch a
@@ -329,7 +332,6 @@ async function callOpenRouter({ apiKey, model, messages, tools }) {
         detail = '';
       }
       const err = new Error(`Provider request failed (HTTP ${response.status}).${detail ? ` ${detail}` : ''}`);
-      err.status = response.status >= 500 ? 502 : 502;
       err.code = 'PROVIDER_ERROR';
       throw err;
     }
@@ -509,12 +511,15 @@ function createAiLabRouter(options) {
 
 function createAiLabApp(options) {
   const app = express();
+  app.disable('x-powered-by');
   app.use(express.json({ limit: '256kb' }));
   app.use((req, res, next) => {
+    // Always vary on Origin so a cached response cannot replay another
+    // origin's Access-Control-Allow-Origin value.
+    res.vary('Origin');
     const origin = req.headers.origin;
     if (origin && ALLOWED_ORIGINS.includes(origin)) {
       res.setHeader('Access-Control-Allow-Origin', origin);
-      res.setHeader('Vary', 'Origin');
       res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
       res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
     }

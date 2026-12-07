@@ -95,7 +95,7 @@
                         <span id="reader-date"></span>
                     </div>
                 </div>
-                <img id="reader-featured-img" class="article-featured-img" src="" alt="" style="display: none;">
+                <img id="reader-featured-img" class="article-featured-img" alt="" style="display: none;">
                 <div class="article-content-body" id="reader-content"></div>
                 <div style="margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--border-color);">
                     <button class="btn-back-journal" id="btn-back-to-feed-bottom">← Back to all releases</button>
@@ -189,6 +189,68 @@
         const articleReader = document.getElementById('article-reader');
         const journalHero = document.getElementById('journal-hero');
 
+        const ALLOWED_ARTICLE_TAGS = new Set([
+            'P', 'BR', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6',
+            'STRONG', 'B', 'EM', 'I', 'U', 'S', 'UL', 'OL', 'LI',
+            'BLOCKQUOTE', 'A', 'IMG', 'FIGURE', 'FIGCAPTION',
+            'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD', 'HR', 'CODE', 'PRE'
+        ]);
+        const ALLOWED_ARTICLE_ATTRS = {
+            A: new Set(['href', 'title']),
+            IMG: new Set(['src', 'alt', 'title']),
+            TD: new Set(['colspan', 'rowspan']),
+            TH: new Set(['colspan', 'rowspan'])
+        };
+
+        function safeUrl(value, allowMail) {
+            if (!value) return '';
+            try {
+                const url = new URL(String(value), window.location.href);
+                if (url.protocol === 'https:' || url.protocol === 'http:') return url.href;
+                if (allowMail && (url.protocol === 'mailto:' || url.protocol === 'tel:')) return url.href;
+            } catch (err) { /* invalid URL */ }
+            return '';
+        }
+
+        function safeImageUrl(value, fallback) {
+            return safeUrl(value) || fallback;
+        }
+
+        // Journal article HTML is stored server-side. Sanitize it before it
+        // reaches innerHTML so a compromised admin/API cannot inject script
+        // or event-handler attributes into veltroncars.com.
+        function sanitizeArticleHtml(html) {
+            const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+            const clean = (parent) => {
+                Array.from(parent.children).forEach((node) => {
+                    if (!ALLOWED_ARTICLE_TAGS.has(node.tagName)) {
+                        node.remove();
+                        return;
+                    }
+                    const allowed = ALLOWED_ARTICLE_ATTRS[node.tagName] || new Set();
+                    Array.from(node.attributes).forEach((attr) => {
+                        if (!allowed.has(attr.name.toLowerCase())) node.removeAttribute(attr.name);
+                    });
+                    if (node.tagName === 'A') {
+                        const href = safeUrl(node.getAttribute('href'), true);
+                        if (href) {
+                            node.setAttribute('href', href);
+                            node.setAttribute('rel', 'noopener noreferrer');
+                        } else {
+                            node.removeAttribute('href');
+                        }
+                    } else if (node.tagName === 'IMG') {
+                        const src = safeUrl(node.getAttribute('src'));
+                        if (src) node.setAttribute('src', src);
+                        else node.remove();
+                    }
+                    clean(node);
+                });
+            };
+            clean(doc.body);
+            return doc.body.innerHTML;
+        }
+
         function renderArticles(list) {
             const filtered = currentFilter === 'all' 
                 ? list 
@@ -199,24 +261,29 @@
                 return;
             }
 
-            journalGrid.innerHTML = filtered.map(article => `
-                <div class="journal-item-card" onclick="openArticle('${article.slug}')">
+            journalGrid.innerHTML = filtered.map(article => {
+                const slug = escapeHtml(article.slug || '');
+                const title = escapeHtml(article.title);
+                const cover = escapeHtml(safeImageUrl(article.cover_image, 'Assets/img/Render2.webp'));
+                return `
+                <div class="journal-item-card" role="button" tabindex="0" data-slug="${slug}">
                     <div class="journal-item-cover-wrapper">
-                        <img src="${article.cover_image || 'Assets/img/Render2.webp'}" alt="${escapeHtml(article.title)}" class="journal-item-cover" loading="lazy" decoding="async">
+                        <img src="${cover}" alt="${title}" class="journal-item-cover" loading="lazy" decoding="async">
                     </div>
                     <div class="journal-item-content">
                         <div class="journal-item-meta">
                             <span class="journal-cat-badge">${escapeHtml(article.category || 'Release')}</span>
                             <span class="journal-item-date">${new Date(article.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}</span>
                         </div>
-                        <h2 class="journal-item-title">${escapeHtml(article.title)}</h2>
+                        <h2 class="journal-item-title">${title}</h2>
                         <p class="journal-item-summary">${escapeHtml(article.summary || '')}</p>
                         <div class="journal-read-link">
                             Read Story <span>→</span>
                         </div>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
         async function fetchJournalFromAPI() {
@@ -250,17 +317,19 @@
             document.getElementById('reader-date').textContent = new Date(article.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
             
             const coverEl = document.getElementById('reader-featured-img');
-            if (article.cover_image) {
-                coverEl.src = article.cover_image;
+            const coverUrl = safeImageUrl(article.cover_image, '');
+            if (coverUrl) {
+                coverEl.src = coverUrl;
                 coverEl.style.display = 'block';
             } else {
+                coverEl.removeAttribute('src');
                 coverEl.style.display = 'none';
             }
 
             // Content is already HTML, just resolve image URLs
             let bodyContent = article.content || '';
             bodyContent = bodyContent.replace(/\/uploads\//g, `${API_BASE}/uploads/`);
-            document.getElementById('reader-content').innerHTML = bodyContent;
+            document.getElementById('reader-content').innerHTML = sanitizeArticleHtml(bodyContent);
 
             // Switch to reader view
             journalGrid.style.display = 'none';
@@ -285,6 +354,20 @@
         document.getElementById('btn-back-to-feed').addEventListener('click', closeArticle);
         document.getElementById('btn-back-to-feed-bottom').addEventListener('click', closeArticle);
 
+        // Article cards no longer carry inline onclick handlers: delegated
+        // listeners keep untrusted slugs out of executable HTML.
+        journalGrid.addEventListener('click', (e) => {
+            const card = e.target.closest('.journal-item-card');
+            if (card) openArticle(card.getAttribute('data-slug'));
+        });
+        journalGrid.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const card = e.target.closest('.journal-item-card');
+            if (!card) return;
+            e.preventDefault();
+            openArticle(card.getAttribute('data-slug'));
+        });
+
         // Filter Click Handling
         document.querySelectorAll('.journal-filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -306,7 +389,7 @@
         });
 
         function escapeHtml(str) {
-            return String(str || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+            return String(str || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
         }
     </script>
 </body>

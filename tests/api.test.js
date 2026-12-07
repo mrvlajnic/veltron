@@ -263,12 +263,23 @@ test('security headers are present on responses', async () => {
   assert.equal(res.headers.get('Referrer-Policy'), 'no-referrer');
 });
 
-test('CORS allows the production origin and rejects unknown origins', async () => {
-  const res = await fetch(`${baseUrl}/api/ai-lab/config`, { headers: { Origin: 'https://veltroncars.com' } });
-  assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://veltroncars.com');
+test('CORS allows production and local dev origins and rejects unknown origins', async () => {
+  const allowed = [
+    'https://veltroncars.com',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+  ];
+  for (const origin of allowed) {
+    const res = await fetch(`${baseUrl}/api/ai-lab/config`, { headers: { Origin: origin } });
+    assert.equal(res.headers.get('Access-Control-Allow-Origin'), origin);
+    assert.match(res.headers.get('Vary') || '', /Origin/i);
+  }
 
   const res2 = await fetch(`${baseUrl}/api/ai-lab/config`, { headers: { Origin: 'https://evil.example.com' } });
   assert.equal(res2.headers.get('Access-Control-Allow-Origin'), null);
+  assert.match(res2.headers.get('Vary') || '', /Origin/i);
 });
 
 test('config exposes site browsing as a public capability', async () => {
