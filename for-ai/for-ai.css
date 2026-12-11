@@ -1,0 +1,279 @@
+/* ==========================================================================
+   /for-ai/ — readable, low-noise page for AI assistants and human readers.
+   Reuses the site's design tokens from Assets/css/styles.css.
+   ========================================================================== */
+
+.for-ai-body {
+    background: var(--bg-black);
+    color: var(--text-white);
+}
+
+.for-ai-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.for-ai-brand {
+    color: var(--text-white);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-decoration: none;
+}
+
+.for-ai-back {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.for-ai-back:hover,
+.for-ai-brand:hover {
+    color: var(--text-white);
+}
+
+.for-ai-main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+}
+
+.for-ai-eyebrow {
+    margin: 0 0 12px;
+    color: var(--primary-red);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.for-ai-main h1 {
+    margin: 0 0 20px;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+
+.for-ai-lede {
+    max-width: 72ch;
+    margin: 0 0 18px;
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.for-ai-meta {
+    margin: 0 0 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-gray);
+    font-size: 0.85rem;
+}
+
+.for-ai-main h2 {
+    margin: 52px 0 16px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-color);
+    font-size: 1.45rem;
+    line-height: 1.25;
+}
+
+.for-ai-main h3 {
+    margin: 28px 0 8px;
+    font-size: 1.05rem;
+    line-height: 1.35;
+}
+
+.for-ai-main p,
+.for-ai-main li {
+    max-width: 78ch;
+    color: #d6d6d6;
+    line-height: 1.7;
+}
+
+.for-ai-main p {
+    margin: 0 0 14px;
+}
+
+.for-ai-main ul,
+.for-ai-main ol {
+    margin: 0 0 18px;
+    padding-left: 22px;
+}
+
+.for-ai-main li {
+    margin-bottom: 8px;
+}
+
+.for-ai-main a {
+    color: #ff8080;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.for-ai-main a:hover {
+    color: var(--text-white);
+}
+
+.for-ai-main code {
+    padding: 2px 6px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    background: var(--card-bg);
+    color: var(--text-white);
+    font-size: 0.9em;
+}
+
+.for-ai-facts {
+    margin: 0;
+}
+
+.for-ai-facts div {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.for-ai-facts dt {
+    color: var(--text-gray);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.for-ai-facts dd {
+    margin: 0;
+    color: #e8e8e8;
+    line-height: 1.6;
+}
+
+.for-ai-note {
+    margin: 20px 0;
+    padding: 18px 20px;
+    border: 1px solid #3a2323;
+    border-left: 3px solid var(--primary-red);
+    background: #120a0a;
+}
+
+.for-ai-note p:last-child {
+    margin-bottom: 0;
+}
+
+.for-ai-table-wrap {
+    overflow-x: auto;
+    margin: 18px 0 24px;
+}
+
+.for-ai-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.for-ai-table th,
+.for-ai-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+}
+
+.for-ai-table th {
+    color: var(--text-gray);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.for-ai-table td {
+    color: #e0e0e0;
+    line-height: 1.55;
+}
+
+.for-ai-cite {
+    margin: 18px 0 22px;
+    padding: 20px 22px;
+    border-left: 3px solid var(--primary-red);
+    background: var(--card-bg);
+    color: var(--text-white);
+    font-size: 1.02rem;
+    line-height: 1.7;
+}
+
+.for-ai-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.for-ai-links li {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+}
+
+.for-ai-links a {
+    display: block;
+    font-weight: 600;
+}
+
+.for-ai-links span {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-gray);
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.for-ai-footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-gray);
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.for-ai-skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    padding: 10px 14px;
+    background: var(--text-white);
+    color: var(--bg-black);
+    z-index: 10;
+}
+
+.for-ai-skip:focus {
+    left: 12px;
+    top: 12px;
+}
+
+@media (max-width: 640px) {
+    .for-ai-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .for-ai-main {
+        padding-top: 36px;
+    }
+
+    .for-ai-facts div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}

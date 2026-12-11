@@ -1,5 +1,9 @@
 # Veltron Auto - Robots Configuration
 # https://veltroncars.com
+#
+# AI / LLM guide: https://veltroncars.com/llms.txt
+# AI crawlers are welcome to read the public site and the Markdown versions.
+# The Markdown corpus is linked from /llms.txt and /llms-full.txt.
 
 User-agent: *
 Allow: /

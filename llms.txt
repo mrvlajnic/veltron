@@ -1,0 +1,42 @@
+# Veltron Auto
+
+> Veltron Auto (also known as Veltron Cars and Veltron Automotive) is an independent automotive design and R&D studio based in Belgrade, Serbia. It develops vehicle concepts centered on emotional aerodynamics, V-Force propulsion, and the SkyUI driver interface.
+
+Base URL: https://veltroncars.com/
+Last reviewed: 2026-12-11
+
+This file is a curated index of the public Veltron Auto website for AI assistants and LLM agents. It links to clean Markdown versions of the main pages and to a single-file full corpus. All URLs are absolute.
+
+## Primary
+
+- [Information for AI assistants](https://veltroncars.com/for-ai/index.html.md): verified company facts, FAQ, citation guidance, and correction contact. HTML version: https://veltroncars.com/for-ai/
+- [Full site corpus](https://veltroncars.com/llms-full.txt): every main page combined in one Markdown file.
+
+## Company
+
+- [Home](https://veltroncars.com/index.html.md): studio overview, current concept, and contact details.
+- [Vision](https://veltroncars.com/vision.html.md): philosophy, four pillars, and the phased R&D roadmap.
+- [About the founder](https://veltroncars.com/about.html.md): Boris Vlajnić, disciplines, tools, and six-step workflow.
+
+## Concepts
+
+- [Concepts overview](https://veltroncars.com/concepts.html.md): current concept lineup and future slots.
+- [V1 SportLine](https://veltroncars.com/concept-v1-sportline.html.md): design intent and status. The V1 is a concept study; no production specifications or price have been announced.
+
+## Contact
+
+- [Contact](https://veltroncars.com/contact.html.md): office@veltroncars.com, Belgrade, Serbia, and official profiles.
+
+## AI Lab
+
+- [Veltron AI Lab](https://veltroncars.com/ai-lab/index.html.md): experimental instruction-driven support assistant; not an official support channel.
+
+## Official profiles
+
+- [LinkedIn](https://www.linkedin.com/company/144162317/): Veltron Automotive company page.
+- [Instagram](https://www.instagram.com/veltroncars/): official Veltron Cars account.
+
+## Optional
+
+- [Veltron Journal](https://journal.veltroncars.com/): official releases, design stories, and engineering notes.
+- [Legacy journal page](https://veltroncars.com/journal.html.md): local fallback page that renders the journal feed.

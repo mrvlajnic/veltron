@@ -5,6 +5,7 @@
   "description": "Veltron AI Lab — experimental instruction-driven customer-support assistant (OpenRouter integration)",
   "scripts": {
     "start": "node server/ai-lab-server.js",
+    "build:llms": "node scripts/build-llms-full.js",
     "test": "node --test tests/*.test.js",
     "test:live": "node tests/evaluate-live.js"
   },

@@ -45,6 +45,22 @@ Browser (ai-lab/)  ──POST /api/ai-lab/chat──►  Render backend  ──�
                    static page at veltroncars.com/ai-lab/
 ```
 
+## AI discoverability
+
+The public site also publishes a machine-readable layer for AI assistants:
+
+- `https://veltroncars.com/llms.txt` — curated index of the main pages.
+- `https://veltroncars.com/llms-full.txt` — full Markdown corpus.
+- `https://veltroncars.com/for-ai/` — static facts, FAQ, and citation guidance.
+- `https://veltroncars.com/<page>.html.md` — clean Markdown twin of each main page.
+
+Every main HTML page points to its twin with
+`<link rel="alternate" type="text/markdown">` and to the index with
+`<link rel="describedby">`. These are conventions for agents; they do not change
+the HTML pages indexed by search engines. After editing a page, update its
+Markdown twin and run `npm run build:llms`. See
+[docs/AI-DISCOVERABILITY.md](docs/AI-DISCOVERABILITY.md) for the full workflow.
+
 ## Repository layout
 
 ```
@@ -52,21 +68,28 @@ ai-lab/                     Static page served at /ai-lab/
   index.html                Page markup (hero, playground, methodology, experiments, tech info)
   ai-lab.css                Scoped styles reusing the site's design tokens
   ai-lab.js                 Chat client (states: loading, error, rate limit, not configured)
+for-ai/                     Static "Information for AI Assistants" page (no JavaScript)
+llms.txt                    Curated index for LLM agents
+llms-full.txt               Generated full Markdown corpus of the main pages
 config/
   support-assistant.json    Versioned instruction configuration (public by design)
 server/
   ai-lab-app.js             Express app/router: validation, rate limiting, OpenRouter proxy
   ai-lab-server.js          Standalone server entry point (npm start)
   validate-config.js        Dependency-free JSON schema validator for the configuration
+scripts/
+  build-llms-full.js        Regenerates llms-full.txt from the Markdown page twins
 tests/
   validate-config.test.js   Configuration schema tests
   api.test.js               API behavior tests (validation, errors, security headers, rate limiting)
   security.test.js          Prompt-injection and secret-leakage tests
   ui.test.js                Static checks on the client (no secrets, correct states, a11y)
   journal.test.js           Static checks on journal escaping and HTML sanitization
+  ai-discovery.test.js      Checks llms.txt, Markdown twins, /for-ai/, robots, and sitemap
   evaluate-live.js          Live behavioral evaluation (requires OPENROUTER_API_KEY)
 docs/
   ARCHITECTURE.md           System design and data flow
+  AI-DISCOVERABILITY.md     llms.txt, Markdown twins, and agent-facing content
   METHODOLOGY.md            How instructions, policies, and examples shape behavior
   EVALUATION.md             Evaluation methodology and how to reproduce results
   SECURITY.md               Security measures and their limits
