@@ -1,0 +1,193 @@
+/* ==========================================================================
+   404 — Custom "road leads nowhere" page.
+   Uses the site tokens from styles.css. All links on the page are root-relative
+   because GitHub Pages serves this file at the requested missing URL.
+   ========================================================================== */
+
+.error-body {
+    background: var(--bg-black);
+}
+
+.error-page {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 80px);
+    padding: 170px 8% 120px;
+    overflow: hidden;
+}
+
+.error-page::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(720px, 110vw);
+    height: min(720px, 110vw);
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(var(--primary-red-rgb), 0.14), transparent 65%);
+    pointer-events: none;
+}
+
+.error-code {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255, 255, 255, 0.025);
+    font-size: clamp(12rem, 36vw, 28rem);
+    font-weight: 700;
+    letter-spacing: -0.08em;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.error-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    text-align: center;
+}
+
+.error-eyebrow {
+    margin: 0 0 10px;
+    color: var(--primary-red);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.error-icon {
+    width: min(310px, 72vw);
+    margin: 0 auto 22px;
+    color: var(--text-white);
+}
+
+.error-icon svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.error-smoke {
+    stroke: var(--primary-red);
+}
+
+.error-title {
+    margin: 0 0 20px;
+    font-size: clamp(2.2rem, 6vw, 4.3rem);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+
+.error-text {
+    max-width: 610px;
+    margin: 0 auto 34px;
+    color: var(--text-gray);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.error-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.error-btn-primary {
+    border-color: var(--primary-red);
+    background: var(--primary-red);
+    color: var(--text-white);
+}
+
+.error-btn-primary:hover {
+    border-color: var(--red-hover);
+    background: var(--red-hover);
+    transform: translateY(-2px);
+}
+
+.error-btn-ghost {
+    border-color: #333;
+    background: transparent;
+    color: var(--text-white);
+}
+
+.error-btn-ghost:hover {
+    border-color: var(--primary-red);
+    color: var(--primary-red);
+    transform: translateY(-2px);
+}
+
+.error-hint {
+    margin: 0;
+    color: #777;
+    font-size: 0.86rem;
+    line-height: 1.7;
+}
+
+.error-hint a {
+    color: #bbb;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.2s ease;
+}
+
+.error-hint a:hover {
+    color: var(--primary-red);
+}
+
+@media (max-width: 768px) {
+    .error-page {
+        padding: 140px 24px 90px;
+    }
+
+    .error-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .error-hint {
+        font-size: 0.82rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .error-smoke {
+        animation: smoke-drift 5s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    @keyframes smoke-drift {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-7px);
+        }
+    }
+}

@@ -22,6 +22,7 @@
 | `ai-lab/` | Experimental support assistant (OpenRouter), config in `config/support-assistant.json` |
 | `for-ai/` | Static, no-JS "Information for AI Assistants" page (facts, FAQ, citation guidance) |
 | `llms.txt` + `llms-full.txt` | Curated LLM index + generated full Markdown corpus |
+| `404.html` | Custom GitHub Pages 404 — noindex, broken-car SVG, root-relative links/assets |
 | `pitch-deck.html` | Self-contained deck — has its **own inline CSS/`:root`** (kept in sync manually with tokens) |
 
 ## Recently applied (2026-10-26 session)
@@ -34,6 +35,7 @@
 6. **Typography** — self-hosted **Inter** variable font (weights 200–700, latin + latin-ext for Serbian diacritics) in `Assets/fonts/`, registered via `@font-face` at the top of `styles.css` (pitch-deck carries an inline copy — it doesn't load the shared CSS). Replaced the old OS-dependent stack (Segoe UI / Helvetica / Roboto per-OS inconsistency).
 7. **Color tokens** — `:root` in `styles.css` is the single source of truth; see `docs/COLOR-PALETTE.md`. All off-token reds/greens swept (chat widget, ai-lab, vision roadmap, contact form alert, pitch-deck re-aligned to site palette).
 8. **AI discoverability layer (2026-12-11)** — added `/llms.txt`, generated `/llms-full.txt`, a no-JS `/for-ai/` facts page, and `.html.md` twins for the main pages. Every main page now carries `rel="alternate" type="text/markdown"` and `rel="describedby"` head links. `robots.txt` points to `llms.txt`; `sitemap.xml` includes `/for-ai/` and drops the `noindex` construction page. Real LinkedIn/Instagram URLs replaced the `construction.html` placeholders, and both are in the `Organization` `sameAs`. Run `npm run build:llms` after editing a Markdown twin; see `docs/AI-DISCOVERABILITY.md`.
+9. **Custom 404 (2026-12-12)** — added `404.html` with an inline broken-car SVG, `noindex, follow`, and root-relative links/assets so it works at nested missing URLs. GitHub Pages serves it automatically.
 
 ## Open / deferred items
 
@@ -56,3 +58,4 @@
 5. Serbian glyphs render in Inter (latin-ext): "Boris Vlajnić" on `about.html`.
 6. CSS sanity: braces balanced in all CSS files (`Assets/css/*.css`, `ai-lab/ai-lab.css`, `for-ai/for-ai.css`).
 7. AI layer: `npm test` passes, then check `https://veltroncars.com/llms.txt`, `/llms-full.txt`, `/for-ai/`, and a `.html.md` twin after deployment.
+8. 404: open a missing path (e.g. `/does-not-exist`) and confirm the page loads with CSS, the broken-car icon, and working nav/footer.
